@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marst — 회원가입</title>
+  <link rel="stylesheet" href="../css/marst-global.css" />
+  <link rel="stylesheet" href="../css/signup.css" />
+</head>
+<body>
+  <!-- Cosmic Background -->
+  <div class="cosmic-bg">
+    <div class="stars-layer"></div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- Logo -->
+    <header class="signup-header">
+      <a href="#" class="marst-nav__logo">MARST</a>
+    </header>
+
+    <!-- Step Indicator -->
+    <div class="container" style="padding-top: 40px;">
+      <div class="step-indicator" id="stepIndicator">
+        <div class="step-dot active" data-step="1">1</div>
+        <div class="step-line" id="line-1-2"></div>
+        <div class="step-dot" data-step="2">2</div>
+        <div class="step-line" id="line-2-3"></div>
+        <div class="step-dot" data-step="3">3</div>
+        <div class="step-line" id="line-3-4"></div>
+        <div class="step-dot" data-step="4">4</div>
+      </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="signup-container">
+
+      <!-- ── STEP 1: 닉네임 & 이메일 ── -->
+      <div class="signup-step active" id="step1">
+        <div class="signup-step__header">
+          <div class="signup-step__icon">✦</div>
+          <h1 class="signup-step__title">우주에 오신 걸 환영합니다</h1>
+          <p class="signup-step__subtitle">닉네임을 설정하면 Marst 전용 이메일이 자동으로 생성됩니다</p>
+        </div>
+
+        <div class="signup-form">
+          <!-- 닉네임 -->
+          <div class="input-group">
+            <label class="input-label">닉네임</label>
+            <div class="input-suffix" id="nicknameWrapper">
+              <input
+                type="text"
+                id="nicknameInput"
+                placeholder="예: cosmos_explorer"
+                autocomplete="off"
+                maxlength="24"
+              />
+            </div>
+            <div class="input-hint" id="nicknameHint">영문, 숫자, 밑줄(_), 한글 사용 가능 · 3~24자</div>
+          </div>
+
+          <!-- 자동 생성 이메일 미리보기 -->
+          <div class="input-group">
+            <label class="input-label">자동 생성 이메일</label>
+            <div class="email-preview-box" id="emailPreview">
+              <span class="email-preview__icon">✉</span>
+              <span class="email-preview__text" id="emailPreviewText">닉네임을 입력하면 자동 생성됩니다</span>
+            </div>
+            <div class="input-hint">이 이메일로 Marst 서비스 전체에 로그인합니다</div>
+          </div>
+
+          <!-- 비밀번호 -->
+          <div class="input-group">
+            <label class="input-label">비밀번호</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="passwordInput"
+                class="input-field"
+                placeholder="8자 이상"
+              />
+              <button type="button" class="password-toggle" id="pwToggle1" aria-label="비밀번호 표시">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+            <div class="password-strength" id="pwStrength">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel"></span>
+            </div>
+          </div>
+
+          <!-- 비밀번호 확인 -->
+          <div class="input-group">
+            <label class="input-label">비밀번호 확인</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="confirmPwInput"
+                class="input-field"
+                placeholder="비밀번호 재입력"
+              />
+              <button type="button" class="password-toggle" id="pwToggle2" aria-label="비밀번호 표시">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn btn--cosmic btn--lg" id="step1Next" style="width:100%;margin-top:8px;">
+            다음 단계
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: 본인인증 ── -->
+      <div class="signup-step" id="step2">
+        <div class="signup-step__header">
+          <div class="signup-step__icon">◈</div>
+          <h1 class="signup-step__title">본인 인증</h1>
+          <p class="signup-step__subtitle">사기 및 해킹 방지를 위해 IP 인증은 필수입니다</p>
+        </div>
+
+        <div class="signup-form">
+          <!-- IP 인증 (자동) -->
+          <div class="verify-block" id="ipVerifyBlock">
+            <div class="verify-block__icon verify-block__icon--loading">
+              <div class="cosmic-loader" style="width:24px;height:24px;"></div>
+            </div>
+            <div class="verify-block__content">
+              <div class="verify-block__title">IP 인증</div>
+              <div class="verify-block__desc" id="ipVerifyDesc">현재 접속 IP를 확인하는 중...</div>
+            </div>
+            <div class="verify-block__status" id="ipVerifyStatus"></div>
+          </div>
+
+          <!-- 전화번호 인증 (선택) -->
+          <div class="verify-section">
+            <div class="verify-section__label">
+              전화번호 인증
+              <span class="optional-badge">선택</span>
+            </div>
+            <div class="phone-input-wrapper">
+              <select class="select-field" id="phoneCountry">
+                <option value="+82">🇰🇷 +82</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+81">🇯🇵 +81</option>
+                <option value="+86">🇨🇳 +86</option>
+              </select>
+              <input
+                type="tel"
+                id="phoneInput"
+                class="input-field"
+                placeholder="010-0000-0000"
+                style="flex:1;"
+              />
+            </div>
+            <button class="btn btn--ghost btn--sm" id="sendPhoneCode" style="width:100%;margin-top:8px;">
+              인증번호 전송
+            </button>
+          </div>
+
+          <!-- 인증번호 입력 (숨김) -->
+          <div class="input-group" id="phoneCodeGroup" style="display:none;">
+            <label class="input-label">인증번호</label>
+            <div style="display:flex;gap:10px;">
+              <input type="text" id="phoneCodeInput" class="input-field" placeholder="6자리 코드" maxlength="6" style="flex:1;" />
+              <button class="btn btn--ghost btn--sm" id="verifyPhoneCode">확인</button>
+            </div>
+            <div class="input-hint" id="phoneTimer">03:00</div>
+          </div>
+
+          <div class="step-nav">
+            <button class="btn btn--ghost" id="step2Back">← 이전</button>
+            <button class="btn btn--cosmic" id="step2Next">다음 단계 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: 친구 초대 코드 ── -->
+      <div class="signup-step" id="step3">
+        <div class="signup-step__header">
+          <div class="signup-step__icon">◉</div>
+          <h1 class="signup-step__title">초대 코드</h1>
+          <p class="signup-step__subtitle">마르스트 친구의 초대 코드를 입력해주세요<br/>코드는 친구의 프로필 설정에서 확인할 수 있습니다</p>
+        </div>
+
+        <div class="signup-form">
+          <div class="input-group">
+            <label class="input-label">친구 초대 코드</label>
+            <input
+              type="text"
+              id="inviteCodeInput"
+              class="input-field invite-code-input"
+              placeholder="예: COSM-X7K2"
+              maxlength="9"
+              style="text-transform:uppercase;font-family:var(--font-mono);letter-spacing:0.15em;font-size:1.1rem;text-align:center;"
+            />
+            <div class="invite-code-hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+              </svg>
+              초대 코드는 점수 산출 시 IP 중복 필터가 적용됩니다
+            </div>
+          </div>
+
+          <!-- 동의 사항 -->
+          <div class="agreement-section">
+            <label class="checkbox-group">
+              <input type="checkbox" id="agreeTerms" />
+              <div class="checkbox-custom"></div>
+              <span class="checkbox-text">
+                <a href="#">이용약관</a>에 동의합니다 <span style="color:#e11d48;">*</span>
+              </span>
+            </label>
+
+            <label class="checkbox-group">
+              <input type="checkbox" id="agreePrivacy" />
+              <div class="checkbox-custom"></div>
+              <span class="checkbox-text">
+                <a href="#">개인정보처리방침</a>에 동의합니다 <span style="color:#e11d48;">*</span>
+              </span>
+            </label>
+
+            <label class="checkbox-group">
+              <input type="checkbox" id="agreeMarketing" />
+              <div class="checkbox-custom"></div>
+              <span class="checkbox-text">
+                마케팅 정보 수신에 동의합니다 (선택)
+              </span>
+            </label>
+          </div>
+
+          <div class="step-nav">
+            <button class="btn btn--ghost" id="step3Back">← 이전</button>
+            <button class="btn btn--cosmic" id="step3Next">다음 단계 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: 완료 ── -->
+      <div class="signup-step" id="step4">
+        <div class="signup-complete">
+          <div class="complete-animation" id="completeAnimation">
+            <div class="complete-ring complete-ring--1"></div>
+            <div class="complete-ring complete-ring--2"></div>
+            <div class="complete-ring complete-ring--3"></div>
+            <div class="complete-icon">✦</div>
+          </div>
+          <h1 class="signup-step__title" style="margin-top:32px;">우주에 합류했습니다!</h1>
+          <div class="complete-email" id="completeEmail"></div>
+          <p class="signup-step__subtitle">이제 Marst의 모든 서비스를 이용할 수 있습니다</p>
+
+          <div class="complete-tier-card">
+            <div class="complete-tier-label">현재 티어</div>
+            <div id="completeTierBadge"></div>
+            <div class="complete-tier-desc">활동 점수를 쌓아 우주의 꼭대기를 향해 나아가세요</div>
+          </div>
+
+          <a href="home.html" class="btn btn--cosmic btn--xl" style="margin-top:32px;">
+            Marst 시작하기
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /signup-container -->
+
+    <!-- Login Link -->
+    <div class="signup-footer">
+      이미 마르스터이신가요?
+      <a href="login.html">로그인 →</a>
+    </div>
+  </div><!-- /page-wrapper -->
+
+  <script src="../js/marst-core.js"></script>
+  <script src="../js/signup.js"></script>
+</body>
+</html>

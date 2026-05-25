@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marst — Gateway</title>
+  <link rel="stylesheet" href="../css/marst-global.css" />
+  <link rel="stylesheet" href="../css/home.css" />
+</head>
+<body>
+  <!-- Cosmic Background -->
+  <div class="cosmic-bg">
+    <div class="stars-layer"></div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- ── NAVBAR ── -->
+    <nav class="marst-nav" id="marstNav">
+      <a href="home.html" class="marst-nav__logo">MARST</a>
+
+      <ul class="marst-nav__services" id="servicesMenu">
+        <li><a href="home.html" class="active">홈</a></li>
+        <li><a href="studio.html">Studio</a></li>
+        <li><a href="video.html">Video</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="domain.html">Domain</a></li>
+        <li><a href="preview.html">Preview</a></li>
+      </ul>
+
+      <div class="marst-nav__right">
+        <div class="nav-user-badge" id="navUserBadge">
+          <div class="nav-avatar" id="navAvatar">?</div>
+          <span class="nav-username" id="navUsername">로딩중...</span>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="navLogout">로그아웃</button>
+      </div>
+    </nav>
+
+    <!-- ── MAIN LAYOUT ── -->
+    <main class="home-layout">
+
+      <!-- LEFT PANEL: 공지 & 시스템 현황 -->
+      <aside class="home-panel home-panel--left" id="leftPanel">
+        <div class="panel-section">
+          <div class="panel-title">
+            <span class="panel-title__icon">!</span>
+            공지사항
+          </div>
+          <div class="notice-list" id="noticeList">
+            <div class="notice-item notice-item--pinned">
+              <div class="notice-item__badge">공지</div>
+              <div class="notice-item__title">Marst 플랫폼 오픈 안내</div>
+              <div class="notice-item__date">2025.01.01</div>
+            </div>
+            <div class="notice-item">
+              <div class="notice-item__badge notice-item__badge--update">업데이트</div>
+              <div class="notice-item__title">Marthon v1.0 배포</div>
+              <div class="notice-item__date">2025.01.05</div>
+            </div>
+            <div class="notice-item">
+              <div class="notice-item__badge notice-item__badge--event">이벤트</div>
+              <div class="notice-item__title">신규 가입 초대 보상 이벤트</div>
+              <div class="notice-item__date">2025.01.10</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cosmic-divider"></div>
+
+        <div class="panel-section">
+          <div class="panel-title">
+            <span class="panel-title__icon">◈</span>
+            시스템 현황
+          </div>
+          <div class="system-stats">
+            <div class="stat-row">
+              <span class="stat-label">총 마르스터</span>
+              <span class="stat-value">12,847</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">실시간 활성</span>
+              <span class="stat-value stat-value--live">
+                <span class="live-dot"></span>
+                3,241
+              </span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">배포된 웹</span>
+              <span class="stat-value">8,412</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">오늘 신규</span>
+              <span class="stat-value">128</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cosmic-divider"></div>
+
+        <div class="panel-section">
+          <div class="panel-title">
+            <span class="panel-title__icon">✦</span>
+            Top 마르스터
+          </div>
+          <div class="top-users" id="topUsers">
+            <div class="top-user-item">
+              <div class="top-user-rank">1</div>
+              <div class="top-user-avatar" style="background:linear-gradient(135deg,#ff6fff,#a855f7);">M</div>
+              <div class="top-user-info">
+                <div class="top-user-name">mast_admin</div>
+                <div id="topUserBadge1"></div>
+              </div>
+              <div class="top-user-score">∞</div>
+            </div>
+            <div class="top-user-item">
+              <div class="top-user-rank">2</div>
+              <div class="top-user-avatar" style="background:linear-gradient(135deg,#a855f7,#6366f1);">C</div>
+              <div class="top-user-info">
+                <div class="top-user-name">cosmos_dev</div>
+                <div id="topUserBadge2"></div>
+              </div>
+              <div class="top-user-score">98,200</div>
+            </div>
+            <div class="top-user-item">
+              <div class="top-user-rank">3</div>
+              <div class="top-user-avatar" style="background:linear-gradient(135deg,#6366f1,#0ea5e9);">S</div>
+              <div class="top-user-info">
+                <div class="top-user-name">star_coder</div>
+                <div id="topUserBadge3"></div>
+              </div>
+              <div class="top-user-score">72,500</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: GATEWAY SEARCH -->
+      <section class="home-center">
+
+        <!-- Gateway Title -->
+        <div class="gateway-title-block">
+          <div class="gateway-title-label">THE GATEWAY</div>
+          <h1 class="gateway-title">무엇을 탐색할까요?</h1>
+          <p class="gateway-subtitle">
+            <span class="search-tag search-tag--user">@유저</span>
+            <span class="search-tag search-tag--project">#프로젝트</span>
+            <span class="search-tag search-tag--notice">!공지</span>
+            검색 또는 고급 쿼리를 입력하세요
+          </p>
+        </div>
+
+        <!-- Main Search Bar -->
+        <div class="gateway-search-wrapper" id="gatewaySearchWrapper">
+          <input
+            type="text"
+            class="gateway-search"
+            id="gatewaySearch"
+            data-marst-search
+            placeholder="검색어, @유저, #프로젝트, !공지, 또는 고급 쿼리..."
+            autocomplete="off"
+          />
+          <svg class="gateway-search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <div class="search-wave"></div>
+        </div>
+
+        <!-- Search Hint -->
+        <div class="gateway-hint" id="gatewayHint">
+          <span class="hint-key">Ctrl</span>
+          <span class="hint-plus">+</span>
+          <span class="hint-key">Shift</span>
+          <span class="hint-plus">+</span>
+          <span class="hint-key">Space</span>
+          <span class="hint-plus">+</span>
+          <span class="hint-key">Enter</span>
+          <span class="hint-text">심층 탐색 모드</span>
+        </div>
+
+        <!-- Active Users Wave (검색창 아래) -->
+        <div class="active-wave-container" id="activeWave">
+          <canvas id="waveCanvas"></canvas>
+          <div class="active-wave-label">실시간 활동 파동</div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="search-results" id="searchResults"></div>
+
+        <!-- Marst Feed -->
+        <div class="feed-section" id="feedSection">
+          <div class="feed-header">
+            <div class="feed-header__title">Marst Feed</div>
+            <div class="feed-filters">
+              <button class="feed-filter active" data-filter="all">전체</button>
+              <button class="feed-filter" data-filter="web">웹</button>
+              <button class="feed-filter" data-filter="blog">블로그</button>
+              <button class="feed-filter" data-filter="video">영상</button>
+            </div>
+          </div>
+          <div class="feed-grid" id="feedGrid">
+            <!-- Feed cards injected by JS -->
+          </div>
+        </div>
+
+        <!-- No Results: Studio CTA -->
+        <div class="no-results-cta" id="noResultsCta" style="display:none;">
+          <div class="no-results-cta__icon">◈</div>
+          <div class="no-results-cta__title">관련 웹이 없습니다</div>
+          <div class="no-results-cta__desc">Marst Studio에서 직접 만들어보세요!</div>
+          <a href="studio.html" class="btn btn--cosmic btn--lg">
+            Marst Studio 열기
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+      </section>
+
+      <!-- RIGHT PANEL: 내 활동 -->
+      <aside class="home-panel home-panel--right" id="rightPanel">
+        <!-- 유저 프로필 카드 -->
+        <div class="profile-card" id="profileCard">
+          <div class="profile-card__avatar" id="profileAvatar">?</div>
+          <div class="profile-card__name" id="profileName">Loading...</div>
+          <div class="profile-card__badge" id="profileBadge"></div>
+          <div class="profile-card__email" id="profileEmail"></div>
+        </div>
+
+        <div class="cosmic-divider"></div>
+
+        <!-- 활동 점수 -->
+        <div class="panel-section">
+          <div class="panel-title">
+            <span class="panel-title__icon">◆</span>
+            활동 점수
+          </div>
+          <div class="activity-score-display">
+            <div class="activity-score__number" id="activityScore">0</div>
+            <div class="activity-score__label">ACTIVITY SCORE</div>
+          </div>
+
+          <div class="tier-progress" style="margin-top:16px;">
+            <div class="tier-progress__header">
+              <span class="tier-progress__label">다음 티어까지</span>
+              <span class="tier-progress__value" id="nextTierLabel">실버 → 골드</span>
+            </div>
+            <div class="tier-progress__bar">
+              <div class="tier-progress__fill" id="tierProgressFill" style="width:15%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cosmic-divider"></div>
+
+        <!-- 내 통계 -->
+        <div class="panel-section">
+          <div class="panel-title">
+            <span class="panel-title__icon">◎</span>
+            내 통계
+          </div>
+          <div class="my-stats">
+            <div class="stat-row">
+              <span class="stat-label">배포한 웹</span>
+              <span class="stat-value" id="statWeb">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">작성 게시글</span>
+              <span class="stat-value" id="statPosts">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">받은 댓글</span>
+              <span class="stat-value" id="statComments">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">초대한 친구</span>
+              <span class="stat-value" id="statInvites">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cosmic-divider"></div>
+
+        <!-- 초대 코드 -->
+        <div class="panel-section">
+          <div class="panel-title">
+            <span class="panel-title__icon">◉</span>
+            내 초대 코드
+          </div>
+          <div class="invite-code-display" id="inviteCodeDisplay">
+            <span class="invite-code-value" id="inviteCodeValue">----</span>
+            <button class="invite-code-copy" id="inviteCodeCopy" title="복사">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+            </button>
+          </div>
+          <div class="invite-code-hint">친구에게 공유해 활동 점수를 높이세요</div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="quick-links">
+          <a href="studio.html"     class="quick-link">🛠 Studio</a>
+          <a href="web-studio.html" class="quick-link">🚀 Web Studio</a>
+          <a href="domain.html"     class="quick-link">🌐 Domain</a>
+          <a href="settings.html"   class="quick-link">⚙ 설정</a>
+        </div>
+      </aside>
+
+    </main>
+  </div><!-- /page-wrapper -->
+
+  <script src="../js/marst-core.js"></script>
+  <script src="../js/home.js"></script>
+</body>
+</html>
